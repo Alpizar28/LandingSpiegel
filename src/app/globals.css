@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: #1E293B;
+  --color-primary-foreground: #FFFFFF;
+
+  --color-accent-dental: #0EA5E9;
+  --color-accent-warm: #F1F5F9;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: var(--font-outfit), serif;
+
+  --radius-premium: 12px;
+
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  --shadow-premium-hover: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1e293b;
+}
+
+/* Custom utilities that can't be handled by the theme config alone or need specific targeting */
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-premium rounded-premium transition-all duration-300;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent-dental;
+  }
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+    color: var(--foreground);
+    background-color: var(--background);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
